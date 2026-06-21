@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gadiri Metal</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#fff6c7;
+    color:#000;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:20px;
+    background:#000;
+    color:#fff;
+    border-bottom:3px solid #ffcc00;
+}
+
+/* HERO */
+.hero{
+    height:60vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)),
+    url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYfd1EEUFdJRPCBWW6cK_uwCMcNdOUedUnpA&s');
+    background-size:cover;
+    background-position:center;
+    color:#fff;
+}
+
+/* WAVE TEXT */
+.wave-text span{
+    display:inline-block;
+    animation:wave 1.4s infinite ease-in-out;
+}
+
+.wave-text span:nth-child(odd){ animation-delay:0.1s; }
+.wave-text span:nth-child(even){ animation-delay:0.2s; }
+
+@keyframes wave{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+/* BUTTON */
+.hero button{
+    padding:12px 20px;
+    border:none;
+    background:#ffcc00;
+    font-weight:bold;
+    cursor:pointer;
+    color:#000;
+}
+
+/* COLOR TEXT */
+.color-cycle{
+    font-size:20px;
+    font-weight:bold;
+    transition:color 0.8s ease;
+    text-align:center;
+    margin:40px auto;
+    max-width:700px;
+    padding:15px;
+    background:#000;
+    color:#fff;
+    border-left:4px solid #ffcc00;
+    border-right:4px solid #ffcc00;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:40px;
+}
+
+.card{
+    background:#000;
+    color:#fff;
+    padding:15px;
+    border-radius:10px;
+    opacity:0;
+    transform:translateY(30px);
+    transition:0.6s;
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* WAVE GALLERY */
+.wave-gallery{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:40px;
+    flex-wrap:wrap;
+    background:#111;
+}
+
+.wave-img{
+    width:250px;
+    height:180px;
+    object-fit:cover;
+    border-radius:12px;
+    animation:seaWave 4s ease-in-out infinite;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.wave-img:nth-child(2){ animation-delay:0.5s; }
+.wave-img:nth-child(3){ animation-delay:1s; }
+
+@keyframes seaWave{
+    0%{transform:translateY(0);}
+    25%{transform:translateY(-10px);}
+    50%{transform:translateY(0);}
+    75%{transform:translateY(10px);}
+    100%{transform:translateY(0);}
+}
+
+/* FORM */
+.form-section{
+    padding:40px;
+    background:#fff6c7;
+}
+
+form{
+    max-width:500px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+input, textarea{
+    padding:10px;
+    border:2px solid #000;
+    border-radius:5px;
+}
+
+textarea{
+    height:100px;
+    resize:none;
+}
+
+form button{
+    padding:12px;
+    background:#ffcc00;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* CONTACT */
+.contact{
+    text-align:center;
+    padding:30px;
+    background:#000;
+    color:#fff;
+}
+
+.contact a{
+    padding:10px 15px;
+    margin:10px;
+    display:inline-block;
+    color:#000;
+    text-decoration:none;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+.telegram{background:#ffcc00;}
+.facebook{background:#fff176;}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>GADIRI METAL</h1>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+<div>
+<h2 class="wave-text" id="waveText">Qualité + Précision + Livraison rapide</h2>
+<br>
+<button onclick="scrollToForm()">Commander</button>
+</div>
+</div>
+
+<!-- COLOR TEXT -->
+<div class="color-cycle" id="cycleText">
+نحن في خدمتكم ب أسعار مغرية — شركة قاديري ميتال ب سبدو طريق العريشة
+</div>
+
+<!-- PRODUCTS -->
+<section class="products">
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYfd1EEUFdJRPCBWW6cK_uwCMcNdOUedUnpA&s">
+<h3>Étrier</h3>
+<p>Fer de construction</p>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYfd1EEUFdJRPCBWW6cK_uwCMcNdOUedUnpA&s">
+<h3>Épingle</h3>
+<p>Découpe précise</p>
+</div>
+
+</section>
+
+<!-- WAVE GALLERY -->
+<section class="wave-gallery">
+
+<img class="wave-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTotWaRJT6xddur7HrKFO_3c1eIXq7qokB3ng&s">
+<img class="wave-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUtCLGHm34q2v7giTVOgllMv6QEDABrueLDA&s">
+<img class="wave-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrTldFEGsbywlTvPDYyuDxEcxm7VNdv8v7yQ&s">
+
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="formSection">
+<h2>Commande client</h2>
+
+<form onsubmit="sendOrder(event)">
+<input type="text" id="name" placeholder="Nom complet" required>
+<input type="tel" id="phone" placeholder="Téléphone" required>
+<input type="text" id="product" placeholder="Produit" required>
+<input type="number" id="qty" placeholder="Quantité" required>
+<textarea id="msg" placeholder="Message"></textarea>
+<button type="submit">Envoyer</button>
+</form>
+</section>
+
+<!-- CONTACT -->
+<div class="contact">
+<h2>Contact</h2>
+<a class="telegram" href="#">Telegram</a>
+<a class="facebook" href="#">Facebook</a>
+</div>
+
+<script>
+
+// wave text
+const text = document.getElementById("waveText");
+text.innerHTML = text.textContent
+.split("")
+.map(c => `<span>${c}</span>`)
+.join("");
+
+// scroll
+function scrollToForm(){
+document.getElementById("formSection").scrollIntoView({behavior:"smooth"});
+}
+
+// cards animation
+const cards = document.querySelectorAll(".card");
+
+window.addEventListener("scroll",()=>{
+cards.forEach(card=>{
+let pos = card.getBoundingClientRect().top;
+if(pos < window.innerHeight - 100){
+card.classList.add("show");
+}
+});
+});
+
+// color cycle
+const cycleText = document.getElementById("cycleText");
+const colors = ["#ffcc00", "#000000", "#ffffff"];
+let i = 0;
+
+setInterval(()=>{
+cycleText.style.color = colors[i];
+i = (i + 1) % colors.length;
+}, 1200);
+
+// form submit
+function sendOrder(e){
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+let phone = document.getElementById("phone").value;
+let product = document.getElementById("product").value;
+let qty = document.getElementById("qty").value;
+let msg = document.getElementById("msg").value;
+
+alert("Commande envoyée:\n" + name + "\n" + phone + "\n" + product + "\n" + qty + "\n" + msg);
+}
+
+</script>
+
+</body>
+</html>
